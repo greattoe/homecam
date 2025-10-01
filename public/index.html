@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <title>HOME Video</title>
+    <link rel="stylesheet" href="./stylesheets/style.css">
+    <style>
+      .container {
+        display: flex;         /* 가로 배치 */
+        align-items: flex-start; /* 위쪽 기준 정렬 */
+        gap: 10px;             /* iframe과 table 사이 간격 */
+      }
+    </style>
+  </head>
+  
+  <body>
+    <h2> HOME Video </h2>
+    
+    <div class="container">
+      <table width="250" height="250" border="0">
+        <tr height="80" align="center">
+          <td width="80"><input type="button" value="  " style="width:70px; height:70px;"></td>
+          <td width="80"><input type="button" value="up" style="width:70px; height:70px;" onclick="up"></td>          
+          <td width="80"><input type="button" value="  " style="width:70px; height:70px;"></td>
+        </tr>
+        <tr height="80" align="center">
+          <td width="80"><input type="button" value="left"  style="width:70px; height:70px;" onclick="left"></td>
+          <td width="80"><input type="button" value="init"  style="width:70px; height:70px;" onclick="init"></td>          
+          <td width="80"><input type="button" value="right" style="width:70px; height:70px;" onclick="right"></td>
+        </tr>
+        <tr height="80" align="center">
+          <td width="80"><input type="button" value="    " style="width: 70px; height: 70px;"></td>
+          <td width="80"><input type="button" value="down" style="width: 70px; height: 70px;" onclick="down"></td>          
+          <td width="80"><input type="button" value="    " style="width: 70px; height: 70px;"></td>
+        </tr>
+      </table>
+      <iframe src="http://localhost:5000/video_feed" width="330" height="250" frameborder="0"></iframe>
+    </div>
+    
+    <script src="javascripts/jquery-1.12.4.min.js"></script>
+    <script>
+      function init(){
+        window.location.href=("http://localhost:3000/init");
+      }
+      
+      function up(){
+        window.location.href=("http://localhost:3000/up");
+      }
+      function down(){
+        window.location.href=("http://localhost:3000/down");
+      }
+      function left(){
+        window.location.href=("http://localhost:3000/left");
+      }
+      function right(){
+        window.location.href=("http://localhost:3000/right");
+      }
+    </script>
+  </body>
+</html>
